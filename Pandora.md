@@ -3,23 +3,52 @@
 HepEVD is mostly written to be project-agnostic, so it should work anywhere that the required information can be passed over.
 However, there are some basic helpers to populate HepEVD with event data, and manage the server state using Pandora objects.
 
-There are 3 main steps:
+## Installation
 
-- Update the `CPLUS_INCLUDE_PATH`, so your build tool can find HepEVD. Since the project is header-only, no changes are needed in the actual build files.
+First, setup the codebase.
+
+Follow the basic installation instructions: `git clone` the repo, then `cd` inside and run the setup script with `./get_extern_deps.sh`.
+
+Update the `CPLUS_INCLUDE_PATH`, so your build tool can find HepEVD. Since the project is header-only, no changes are needed in the actual build files.
 
 ```
 export CPLUS_INCLUDE_PATH="~/git/hep_evd/:$CPLUS_INCLUDE_PATH
 ```
 
-- Include HepEVD in whatever Pandora file or files you are interested in visualising. It is recommended to include the Pandora helpers too,
-but it isn't technically required, just means you will need to manage the server state and build all the HepEVD objects yourself. You can look at the `examples/basic.cpp` for something that does that, but it is more difficult to use the server across functions / files like that.
+This either needs running every time or putting in your `.bash_profile` or similar.
+
+## Override `VisualMonitoringAlgorithm`
+
+Once setup, there is two main ways to use HepEVD. The first and simplest is to replace the existing `VisualMonitoringAlgorithm.cc` file in `LArContent` with a version that removes all the ROOT-based EVD and replaces it entirely with HepEVD.
+
+A copy of this edited `VisualMonitoringAlgorithm.cc` lives [here](https://gist.github.com/CrossR/13da205da633e200a43e34e721688edb) and
+can replace the existing algorithm.
+
+With this edited, then `LArContent` re-built, the event display should work with existing XML files.
+
+You may want to add in `<DisplayEvent>false</DisplayEvent>` to each of the `VisualMonitoring` calls in the XML, except the last one,
+so that the reconstruction only pauses at the end, rather than after every event display.
+
+This file is also a decent example of how to add the various objects to the event display (calo hits, PFOs, markers, MC hits...).
+
+## Custom Visualisation
+
+The other option is to include HepEVD manually, to visualise custom things, add scores to hits, etcetc.
+This should work alongside the `VisualMonitoring` method outlined above, but in that case, you probably won't want
+to manually call `startServer` at any point.
+
+First, we need to include HepEVD in whatever Pandora file or files you are interested in visualising.
+It is recommended to include the Pandora helpers too,
+but it isn't technically required, just means you will need to manage the server state and build all the HepEVD objects yourself.
+
+You can look at the `examples/basic.cpp` for something that does that, but it is more difficult to use the server across functions / files like that.
 
 ```
 #define HEP_EVD_PANDORA_HELPERS 1
 #include "hep_evd.h"
 ```
 
-- Now the Pandora helpers and core HepEVD code can be used inside algorithms. As stated in the last point, managing your own server instance and state is a bit of a pain (you'd need to pass it around, or make it global and what not), whereas the helpers deal with all that for you. To use the helpers, there is 3 main steps, outlined below:
+Now the Pandora helpers and core HepEVD code can be used inside algorithms. As stated in the last point, managing your own server instance and state is a bit of a pain (you'd need to pass it around, or make it global and what not), whereas the helpers deal with all that for you. To use the helpers, there is 3 main steps, outlined below:
 
 ```cpp
 // First, and most importantly, a Geometry needs registering.
@@ -55,6 +84,7 @@ for (const CaloHit *pCaloHit : *pCaloHitList)
 }
 
 // Finally...when you want to run the actual EVD, start the server.
+// You probably don't want this if you are using VisualMonitoring too...
 HepEVD::startServer();
 
 // Instead of always starting the server, you can also save the current
@@ -65,10 +95,12 @@ HepEVD::saveState("Vertexing");
 
 // Saving the state can optionally be given a minimum size as well, such that
 // the event display will start up automatically, once at least N states are reached.
+// This isn't needed if you know you are calling the event display via VisualMonitoring
+// with DisplayEvent set to true somewhere.
 HepEVD::saveState("Vertexing", 5);
 ```
 
 These 3 steps will include HepEVD in your build, add some objects to it, and start it. From there, normal SSH port forwarding instructions
 can be used to access the event display, if it's running on a remote machine. If it's on a local machine, or port forwarding is setup, you can then just visit the URL it says in a browser.
 
-The code in [`pandora_helpers.h`](https://github.com/CrossR/hep_evd/blob/main/include/pandora_helpers.h) should give you an idea of what capabilities are easily available, including how to set cluster level properties, MC hits and a bit more. A somewhat convenient place to insert the HepEVD code is to hijack the `VisualMonitoring` algorithm, replacing the ROOT event display there. When used with `saveState`, you can save out the input 2D and final 3D reconstruction alongside any information from in-development algorithms, making the full context of an event easier to see all at once.
+The code in [`pandora_helpers.h`](https://github.com/CrossR/hep_evd/blob/main/include/pandora_helpers.h) should give you an idea of what capabilities are easily available, including how to set cluster level properties, MC hits and a bit more.
