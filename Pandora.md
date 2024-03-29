@@ -69,7 +69,7 @@ HepEVD::addPFOs(this->GetPandora(), pPfoList);
 // There is also some basic capabilities for assigning arbitrary scores to hits/particles, which
 // can then be coloured in the EVD. This can be achieved by first requesting the map from Pandora
 // calo hits to HepEVD hits...
-HepEVD::HepHitMap* caloHitToEvdHitMap = HepEVD::getHitMap();
+HepEVD::PandoraHitMap* caloHitToEvdHitMap = HepEVD::getHitMap();
 
 // Once you have the map, you can then simply assign values to the hits by passing over a dictionary
 // of type std::pair<std::string, double>.
