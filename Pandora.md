@@ -1,25 +1,9 @@
 # Pandora + HepEVD Helpers
 
-HepEVD is mostly written to be project-agnostic, so it should work anywhere that the required information can be passed over.
-However, there are some basic helpers to populate HepEVD with event data, and manage the server state using Pandora objects.
-
-## Installation
-
-First, setup the codebase.
-
-Follow the basic installation instructions: `git clone` the repo, then `cd` inside and run the setup script with `./get_extern_deps.sh`.
-
-Update the `CPLUS_INCLUDE_PATH`, so your build tool can find HepEVD. Since the project is header-only, no changes are needed in the actual build files.
-
-```
-export CPLUS_INCLUDE_PATH="~/git/hep_evd/:$CPLUS_INCLUDE_PATH
-```
-
-This either needs running every time or putting in your `.bash_profile` or similar.
-
 ## Override `VisualMonitoringAlgorithm`
 
-Once setup, there is two main ways to use HepEVD. The first and simplest is to replace the existing `VisualMonitoringAlgorithm.cc` file in `LArContent` with a version that removes all the ROOT-based EVD and replaces it entirely with HepEVD.
+Once all setup, there is two main ways to use HepEVD. The first and simplest is to replace the existing `VisualMonitoringAlgorithm.cc` file
+in `LArContent` with a version that removes all the ROOT-based EVD and replaces it entirely with HepEVD.
 
 A copy of this edited `VisualMonitoringAlgorithm.cc` lives [here](https://gist.github.com/CrossR/13da205da633e200a43e34e721688edb) and
 can replace the existing algorithm.
