@@ -1,21 +1,6 @@
 # LArSoft + HepEVD Helpers
 
-HepEVD is mostly written to be project-agnostic, so it should work anywhere that the required information can be passed over.
-However, there are some basic helpers to populate HepEVD with event data, and manage the server state using LArSoft objects.
-
-## Installation
-
-First, setup the codebase.
-
-Follow the basic installation instructions: `git clone` the repo, then `cd` inside and run the setup script with `./get_extern_deps.sh`.
-
-Update the `CPLUS_INCLUDE_PATH`, so your build tool can find HepEVD. Since the project is header-only, no changes are needed in the actual build files.
-
-```
-export CPLUS_INCLUDE_PATH="~/git/hep_evd/:$CPLUS_INCLUDE_PATH
-```
-
-This either needs running every time or putting in your `.bash_profile` or similar.
+## LArSoft Specific Concerns
 
 Since LArSoft is much more modular, there is also a small chance you'll be missing some linked libraries...If you are interecting with common reconstructed objects (`recob::Hit` / `recob::PFParticle`) and have the general helpers (`FindManyP`) etc, you should be fine, but otherwise you may also need to update your `CMakeLists.txt`
 
