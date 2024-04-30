@@ -15,7 +15,7 @@ Follow the basic installation instructions: `git clone` the repo, then `cd` insi
 Update the `CPLUS_INCLUDE_PATH`, so your build tool can find HepEVD. Since the project is header-only, no changes are needed in the actual build files (_Not always true for LArSoft, check the LArSoft Helpers page_).
 
 ```
-export CPLUS_INCLUDE_PATH="~/git/hep_evd/:$CPLUS_INCLUDE_PATH
+export CPLUS_INCLUDE_PATH="${HOME}/git/hep_evd/:$CPLUS_INCLUDE_PATH
 ```
 
 This either needs running every time or putting in your `.bash_profile` or similar.
