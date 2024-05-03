@@ -5,7 +5,7 @@
 Once all setup, there is two main ways to use HepEVD. The first and simplest is to replace the existing `VisualMonitoringAlgorithm.cc` file
 in `LArContent` with a version that removes all the ROOT-based EVD and replaces it entirely with HepEVD.
 
-A copy of this edited `VisualMonitoringAlgorithm.cc` lives [here](https://gist.github.com/CrossR/13da205da633e200a43e34e721688edb) and
+A copy of this edited `VisualMonitoringAlgorithm.cc` lives [here](https://gist.github.com/CrossR/0171f872a18a761dbec50e34a1c5b3ae) and
 can replace the existing algorithm.
 
 With this edited, then `LArContent` re-built, the event display should work with existing XML files.
