@@ -2,7 +2,7 @@
 
 ## LArSoft Specific Concerns
 
-Since LArSoft is much more modular, there is also a small chance you'll be missing some linked libraries...If you are interecting with common reconstructed objects (`recob::Hit` / `recob::PFParticle`) and have the general helpers (`FindManyP`) etc, you should be fine, but otherwise you may also need to update your `CMakeLists.txt`
+Since LArSoft is much more modular, there is also a small chance you'll be missing some linked libraries...If you are interecting with common reconstructed objects (`recob::Hit` / `recob::PFParticle`) and have the general helpers (`FindManyP`) etc, you should be fine, but otherwise you may also need to update your `CMakeLists.txt`.
 
 ## Custom Visualisation
 
