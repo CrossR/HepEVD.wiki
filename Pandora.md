@@ -41,18 +41,37 @@ Now the Pandora helpers and core HepEVD code can be used inside algorithms. As s
 HepEVD::setHepEVDGeometry(this->GetPandora().GetGeometry());
 
 // Next, we want to register something to actually render.
-// We could render 2D hits by passing in a CaloHitList
+// We could render 2D hits by passing in a CaloHitList (with an optional string label)
 HepEVD::addHits(pCaloHitList);
+
+// Clusters with a ClusterList (with an optional string label)....
+HepEVD::addClusters(&clusterList);
+
+// MC Information, by passing in both a pandora::Algorithm and MC list to load...
+HepEVD::showMC(*this, listName);
 
 // Or render out PFOs by passing a PFOList
 HepEVD::addPFOs(this->GetPandora(), pPfoList);
+
+// Or visualise the input for a UNet operation...
+LArDLHelper::TorchInput input;
+PixelVector pixelVector;
+CaloHitToPixelMap caloHitToPixelMap;
+this->MakeNetworkInputFromHits(*pCaloHitList, view, driftMin, driftMax, wireMin[view], wireMax[view], input, pixelVector);
+HepEVD::addDLTensorImage<float>(input, listName + "_Input");
+
+// And then later view the output (after running argmax etc):
+auto classes{torch::argmax(output, 1)};
+HepEVD::addDLTensorImage<int64_t>(classes, listName + "_Output");
 
 // You can look at examples/basic.cpp for ideas on rendering custom markers (points, lines, rings).
 // This would let you more easily add say candidate vertices to a plot.
 
 // There is also some basic capabilities for assigning arbitrary scores to hits/particles, which
 // can then be coloured in the EVD. This can be achieved by first requesting the map from Pandora
-// calo hits to HepEVD hits...
+// calo hits to HepEVD hits.
+//
+// This map is filled in every time you pass over hits (i.e. via HepEVD::addHits).
 HepEVD::PandoraHitMap* caloHitToEvdHitMap = HepEVD::getHitMap();
 
 // Once you have the map, you can then simply assign values to the hits by passing over a dictionary
@@ -68,7 +87,8 @@ for (const CaloHit *pCaloHit : *pCaloHitList)
 }
 
 // Finally...when you want to run the actual EVD, start the server.
-// You probably don't want this if you are using VisualMonitoring too...
+// You probably don't want this if you are using a custom VisualMonitoring
+// too...
 HepEVD::startServer();
 
 // Instead of always starting the server, you can also save the current
