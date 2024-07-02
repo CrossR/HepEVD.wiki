@@ -36,8 +36,16 @@ host_detector = std::move(det.first);
 HepEVD::setHepEVDGeometry(host_detector);
 
 // Next, we want to register something to actually render.
-// 
+// That could just be some spacepoints...
 HepEVD::addSpacepoints(vecmem::get_data(spacepoints_per_event));
+
+// Or seeds...
+// (Which we need the spacepoints for as well)
+HepEVD::addSeeds(vecmem::get_data(seeds), vecmem::get_data(spacepoints_per_event));
+
+// Or track canidates...
+HepEVD::addTrackCandidates(traccc::get_data(track_candidates), host_detector);
+
 
 // You can look at examples/basic.cpp for ideas on rendering custom markers (points, lines, rings).
 // This would let you more easily custom markers to the EVD.
@@ -50,12 +58,25 @@ HepEVD::startServer();
 // To achieve this, instead of calling startServer, instead save the state.
 // This will save the current state and start a new one.
 // This would allow you to say show the CPU and CUDA output in one visualisation,
-// just by swapping the EVD state in the GUI.
-HepEVD::saveState("CPU");
+// just by swapping the EVD state in the GUI, by simply calling it between every output.
+HepEVD::addSpacepoints(vecmem::get_data(spacepoints_per_event));
+HepEVD::saveState("Spacepoints (CPU)");
+
+HepEVD::addSpacepoints(vecmem::get_data(spacepoints_cuda_buffer));
+HepEVD::saveState("Spacepoints (CUDA)");
+
+HepEVD::addSeeds(vecmem::get_data(seeds), vecmem::get_data(spacepoints_per_event));
+HepEVD::saveState("Seeds (CPU)");
+
+HepEVD::addSeeds(vecmem::get_data(seeds_cuda_buffer), vecmem::get_data(spacepoints_cuda_buffer));
+HepEVD::saveState("Seeds (CUDA)");
+
+// Now we can start the server, and we should have 4 filled in user swappable states.
+HepEVD::startServer();
 
 // Saving the state can optionally be given a minimum size as well, such that
 // the event display will start up automatically, once at least N states are reached.
-HepEVD::saveState("Vertexing", 5);
+HepEVD::saveState("Seeding", 5);
 ```
 
 These 3 steps will include HepEVD in your build, add some objects to it, and start it. From there, normal SSH port forwarding instructions
