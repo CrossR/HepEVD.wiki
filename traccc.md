@@ -6,12 +6,11 @@ The `traccc` helper file is fairly new, so doesn't have everything added in yet,
 Missing bits:
 
  - I don't write out every detector surface at the moment. The ones I've seen that need implementing are `concetric_cylinder2D` and `ring2D`, but I've not looked at how to best get the required information for doing that out yet.
- - Need to look how easy it would be to add in visualisation of the produced tracks, either as samples spacepoints or a line.
  - Need to hook up adding custom properties to the spacepoints. This would allow you to colour the points based on scores / criteria etc, to more easily visualise seeds or groups hits etc.
 
 ## Custom Visualisation
 
-In traccc, you need to include HepEVD manually, to visualise custom things, add scores to hits, etcetc.
+In traccc, you need to include HepEVD manually, to visualise custom things, add spacepoints / seeds / tracks, etcetc.
 
 First, we need to include HepEVD in whatever traccc file or files you are interested in visualising.
 It is recommended to include the traccc helpers too,
@@ -46,6 +45,12 @@ HepEVD::addSeeds(vecmem::get_data(seeds), vecmem::get_data(spacepoints_per_event
 // Or track canidates...
 HepEVD::addTrackCandidates(traccc::get_data(track_candidates), host_detector);
 
+// Or final track states...
+HepEVD::addTracks(traccc::get_data(track_states), host_detector);
+
+// You probably don't want to render everything at once though!
+// Rendering the track candidates / states will render both the lines and the individual measurements
+// that were used. See below for looking at multiple things.
 
 // You can look at examples/basic.cpp for ideas on rendering custom markers (points, lines, rings).
 // This would let you more easily custom markers to the EVD.
@@ -58,7 +63,9 @@ HepEVD::startServer();
 // To achieve this, instead of calling startServer, instead save the state.
 // This will save the current state and start a new one.
 // This would allow you to say show the CPU and CUDA output in one visualisation,
-// just by swapping the EVD state in the GUI, by simply calling it between every output.
+// or view the differences between the track candidates and the final tracks,
+// just by swapping the EVD state in the GUI.
+// Saving the states is achieved by simply calling save between every output.
 HepEVD::addSpacepoints(vecmem::get_data(spacepoints_per_event));
 HepEVD::saveState("Spacepoints (CPU)");
 
@@ -71,7 +78,8 @@ HepEVD::saveState("Seeds (CPU)");
 HepEVD::addSeeds(vecmem::get_data(seeds_cuda_buffer), vecmem::get_data(spacepoints_cuda_buffer));
 HepEVD::saveState("Seeds (CUDA)");
 
-// Now we can start the server, and we should have 4 filled in user swappable states.
+// Now we can start the server, and we should have 4 filled in user swappable states,
+// at the top of the UI, to pick between.
 HepEVD::startServer();
 
 // Saving the state can optionally be given a minimum size as well, such that
