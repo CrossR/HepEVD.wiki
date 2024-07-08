@@ -31,6 +31,14 @@ are probably very big, and a pain to directly copy and paste in. So make a place
 Once made, you can go to the top of the page and where it says `Embed` with a link, swap that to Clone via HTTPS or SSH.
 Gists are basically just Git repos, so can now proceed to clone your gist locally.
 
+You will likely want to clone as follows:
+
+```sh
+git clone $GIST_CLONE_URL myNiceOutputName
+```
+
+as otherwise you will have just a random set of numbers, which is hard to understand.
+
 Once cloned locally, replace your placeholder files with the real files.
 
 If you've only produced one state, you are basically done, commit and push the change, then check the Gist website again.
