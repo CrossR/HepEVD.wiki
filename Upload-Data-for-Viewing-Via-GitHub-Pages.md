@@ -46,7 +46,7 @@ If you've only produced one state, you are basically done, commit and push the c
 If you've produced many files, there is one extra step. Copy over and commit all your state files and the top level config.
 Push it up and refresh the gist page. You now need to update your config file to actually point to the state files.
 
-The page should now have all your states and config file in. You will want to right-click copy link on the `Raw` button
+The page should now have all your states and config file in. You will want to open and then copy the link from the `Raw` button
 for each of your states, so you have a direct link to the raw data in that state.
 With that link on your clipboard, add it to your `eventDisplayInfo.json` file at the bottom, in the same part as the relevant
 state name.
