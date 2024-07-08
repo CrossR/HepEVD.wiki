@@ -27,3 +27,7 @@ Then, check the specific helper you are interested in for how to actually start 
 [LArSoft Helper Setup](https://github.com/CrossR/HepEVD/wiki/LArSoft)
 
 [traccc / detray Helper Setup](https://github.com/CrossR/HepEVD/wiki/traccc)
+
+And basic instructions for making data publicly available:
+
+[Export Data Instructions](https://github.com/CrossR/HepEVD/wiki/Upload-Data-for-Viewing-Via-GitHub-Pages)
