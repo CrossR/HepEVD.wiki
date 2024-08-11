@@ -4,9 +4,9 @@ HepEVD is mostly written to be project-agnostic, so it should work anywhere that
 However, there are some basic helpers to populate HepEVD with event data, and manage the server state using Pandora /  LArSoft 
 / traccc objects.
 
-## Installation
+## Installation + Usage - C++
 
-The installation is the same for all builds:
+The installation for C++ is the same for all builds:
 
 First, setup the codebase.
 
@@ -28,6 +28,19 @@ Then, check the specific helper you are interested in for how to actually start 
 
 [traccc / detray Helper Setup](https://github.com/CrossR/HepEVD/wiki/traccc)
 
-And basic instructions for making data publicly available:
+## Installation + Usage - Python
+
+First, follow the instructions in the `python_bindings/README.md` file, to install the `HepEVD` python package.
+
+You can then follow the documentation linked below to use those bindings:
+
+[Python Bindings](https://github.com/CrossR/HepEVD/wiki/python)
+
+## Making Data Publicly Available
+
+Since there is a demo site available at https://crossr.github.io/HepEVD/, if you host the HepEVD state files somewhere
+publicly accessible, you are able to view them via the demo site without any installation at all.
+
+This can be useful for showing data to other people for outreach or more.
 
 [Export Data Instructions](https://github.com/CrossR/HepEVD/wiki/Upload-Data-for-Viewing-Via-GitHub-Pages)
