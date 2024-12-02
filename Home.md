@@ -20,13 +20,17 @@ export CPLUS_INCLUDE_PATH="${HOME}/git/HepEVD/:$CPLUS_INCLUDE_PATH"
 
 This either needs running every time or putting in your `.bash_profile` or similar.
 
-Then, check the specific helper you are interested in for how to actually start using the EVD in your code:
+Then, check the specific helper you are interested in for how to actually start using the EVD in your code.
 
 [Pandora Helper Setup](https://github.com/CrossR/HepEVD/wiki/Pandora)
 
 [LArSoft Helper Setup](https://github.com/CrossR/HepEVD/wiki/LArSoft)
 
 [traccc / detray Helper Setup](https://github.com/CrossR/HepEVD/wiki/traccc)
+
+A specific helper isn't needed, but it does make management of the state much easier.
+The [`basic.cpp` example](https://github.com/CrossR/HepEVD/blob/main/example/basic.cpp) gives an idea of more "raw"
+usage of the server, without a helper.
 
 ## Installation + Usage - Python
 
