@@ -27,7 +27,7 @@ but it isn't technically required, just means you will need to manage the server
 
 You can look at the `examples/basic.cpp` for something that does that, but it is more difficult to use the server across functions / files like that.
 
-```
+```cpp
 #define HEP_EVD_PANDORA_HELPERS 1
 #include "hep_evd.h"
 ```
