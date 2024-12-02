@@ -38,7 +38,7 @@ First, follow the instructions in the `python_bindings/README.md` file, to insta
 
 You can then follow the documentation linked below to use those bindings:
 
-[Python Bindings](https://github.com/CrossR/HepEVD/wiki/python)
+[Python Bindings](https://github.com/CrossR/HepEVD/wiki/Python-Bindings)
 
 ## Making Data Publicly Available
 
