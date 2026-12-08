@@ -2,7 +2,7 @@
 
 HepEVD is mostly written to be project-agnostic, so it should work anywhere that the required information can be passed over.
 However, there are some basic helpers to populate HepEVD with event data, and manage the server state using Pandora /  LArSoft 
-/ traccc objects.
+objects.
 
 ## Installation + Usage - C++
 
@@ -25,8 +25,6 @@ Then, check the specific helper you are interested in for how to actually start 
 [Pandora Helper Setup](https://github.com/CrossR/HepEVD/wiki/Pandora)
 
 [LArSoft Helper Setup](https://github.com/CrossR/HepEVD/wiki/LArSoft)
-
-[traccc / detray Helper Setup](https://github.com/CrossR/HepEVD/wiki/traccc)
 
 A specific helper isn't needed, but it does make management of the state much easier.
 The [`basic.cpp` example](https://github.com/CrossR/HepEVD/blob/main/example/basic.cpp) gives an idea of more "raw"
