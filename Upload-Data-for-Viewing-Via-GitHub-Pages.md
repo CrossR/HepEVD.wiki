@@ -6,69 +6,47 @@ wish to show publicly.
 
 ## Exporting the Data
 
-First, you want to navigate to `http://localhost:5555/writeOutAllStates`, replacing `5555` with whatever port your EVD is currently
-running on. That should give you a text confirmation when it finishes as to where your data files have been dumped out.
+There is an included script in `tools/publish_gist.py` that will walk you through the publishing process.
+Use the `--help` text to change any default arguments (if for example the HepEVD server isn't running locally, or not
+on port 5555 etc).
 
-You can also go to `/stateToJson` to dump out a single state, at which point you can skip to the next step, as you only get a single
-file out.
-
-You should have 2 sorts of files:
+Essentially, once that script runs it creates a new folder with 2 sorts of files:
 
  - **Numbered state files**: For example `0_Input_2D_Hits.json` which contains all the state data for that state. This includes
    the name, hits, MC Hits, MC Truth string, particles and any markers.
  - **Top Level File**: There is also a top level `eventDisplayInfo.json` file, that brings together all of these other files.
    This means that it contains the event level info, such at the geometry and config, and then links to the other files.
 
-Check your `eventDisplayInfo.json` file and remove any states you don't care about.
+Check your `eventDisplayInfo.json` file and remove any states you don't care about, as well as deleting the corresponding
+state file, and updating `numberOfStates` accordingly.
+
+Once this is done, you can move to following the instructions about uploading to GitHub gists.
 
 ## Storing the Files
 
 The easiest way to store these files is in a [GitHub Gist](https://gist.github.com).
+You can make either a public or secret gist for this either work.
 
-You will likely want to make a new gist and put in the file name and some placeholder contents. This is because the files we have
-are probably very big, and a pain to directly copy and paste in. So make a placeholder for each of your files and create a gist.
+A secret gist just means you can only view it with the full URL, whereas public ones are
+listed on your profile.
 
-Once made, you can go to the top of the page and where it says `Embed` with a link, swap that to Clone via HTTPS or SSH.
-Gists are basically just Git repos, so can now proceed to clone your gist locally.
+Make a new gist, and give it a sensible name. Then you can follow the scripts instructions:
 
-You will likely want to clone as follows:
+ - If you have small state files, you might just be told to drag and drop all the files over into the gist.
+ - If you have large files, you may instead be directed to only upload the `eventDisplayInfo.json` metadata file.
+ - In both cases, just make sure the file names are all valid. Sometimes if you only upload one file, it won't be given a name.
 
-```sh
-git clone $GIST_CLONE_URL myNiceOutputName
-```
+If you have small files, drag them, make the gist and copy its full URL back into the terminal.
+This will then show you the full URL to view your event display on the public website.
 
-as otherwise you will have just a random set of numbers, which is hard to understand.
+If you have large files, after uploading the `eventDisplayInfo.json` file, you'll be directed instead
+to perform a few git actions:
 
-Once cloned locally, replace your placeholder files with the real files.
+ - Clone the gist down (Gists are just git repos in the background)
+ - Copy over, commit and push the larger state files (since the WebUI doesn't like files over ~2MB, but the git interface is fine).
 
-If you've only produced one state, you are basically done, commit and push the change, then check the Gist website again.
-
-If you've produced many files, there is one extra step. Copy over and commit all your state files and the top level config.
-Push it up and refresh the gist page. You now need to update your config file to actually point to the state files.
-
-The page should now have all your states and config file in. You will want to open and then copy the link from the `Raw` button
-for each of your states, so you have a direct link to the raw data in that state.
-With that link on your clipboard, add it to your `eventDisplayInfo.json` file at the bottom, in the same part as the relevant
-state name.
-
-For example:
-
-```json
-    "numberOfStates": 2,
-    "states": [
-        {
-            "name": "Input 2D Hits",
-            "url": "https://gist.githubusercontent.com/CrossR/2edd3622d13987d37ef3a4c02286207c/raw/eecbcf39fdb4aa51ba5f56733179ce4a1463ffda/0_Input_2D_Hits.json"
-        },
-        {
-            "name": "Final 3D Reconstruction",
-            "url": "https://gist.githubusercontent.com/CrossR/2edd3622d13987d37ef3a4c02286207c/raw/eecbcf39fdb4aa51ba5f56733179ce4a1463ffda/29_Final_3D_Reconstruction.json"
-        }
-    ],
-```
-
-Note that the `numberOfStates` should also be correct, if you changed anything.
-
+With that done, both large and small states can open the given URL to view their data.
+ 
 You can also add a citation to this file, if useful:
 
 ```json
@@ -78,32 +56,27 @@ You can also add a citation to this file, if useful:
     }
 ```
 
-Finally, before committing that file...double check its size.
-The state files are produced with no whitespace / new lines or formatting at all, whereas this file
-is somewhat human readable. If the file is huge, you may want to strip out all the whitespace,
-just to make the load a bit faster.
-
-You likely won't need to do that for a LArTPC event, as the geometries are pretty tiny, but when
-running on an ODD event or similar large detector, the files can get very big.
-
-Once fully edited, commit those changes and push up, and you should have a Gist containing your
-states and a config state that points to your underlying files.
-
 ## Viewing the data
 
-Finally, once you have your files all uploaded, you can view them by passing the raw data URL
-(which is taken from the `Raw` button next to the file) to the GitHub Pages URL.
+Finally, once you have your files all uploaded, you can view them by going to the public event display
+at https://crossr.github.io/HepEVD.
 
-If you have one state only, this is simply the link to that state. If you have multiple states,
-it instead the raw URL of the `eventDisplayInfo.json` file.
+You should just be able to follow the printed URL from the script, but if you lost that or need to
+view an older gist file, you can view it as follows.
+
+Grab the URL of your gist from the URL base, which looks something like:
+
+```
+https://gist.github.com/CrossR/XXXYYYZZZ
+```
 
 The URL is passed as follows:
 
 ```
-https://crossr.github.io/HepEVD/?data=https://gist.githubusercontent.com/CrossR/02b2fb0f6847736c9cd69736f0a92fa7/raw/4a45bea703ecec2822e245570e9f145616e4f39c/traccc_odd_test.json
+https://crossr.github.io/HepEVD/?gist=CrossR/XXXYYYZZZ
 ```
 
-i.e. the full regular URL, then `/?data=$URL`.
+i.e. the full regular URL, then `/?gist=$USER/$GIST_ID`.
 
 Loading the page should then load your data as normal.
 
